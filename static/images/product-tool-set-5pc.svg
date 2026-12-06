@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Five-piece stainless steel garden hand tool set</title>
+  <desc id="desc">Illustration showing all five tools: hand trowel, transplanting trowel, hand fork, weeder and pruning snips.</desc>
+  <rect width="800" height="600" fill="#f7f5ee"/>
+  <rect x="44" y="418" width="712" height="4" rx="2" fill="#dfe4d5"/>
+
+  <!-- 1. Hand trowel -->
+  <g transform="translate(96 150)">
+    <rect x="24" y="0" width="30" height="128" rx="14" fill="#b9864c"/>
+    <rect x="30" y="18" width="8" height="92" rx="4" fill="#cfa06a"/>
+    <path d="M39 126h0c34 0 60 24 60 54v76c0 12-10 20-22 20H1c-12 0-22-8-22-20v-76c0-30 26-54 60-54Z" fill="#c3cfcb" stroke="#7d918a" stroke-width="3"/>
+    <path d="M39 142v128" stroke="#93a49e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 2. Transplanting trowel -->
+  <g transform="translate(252 150)">
+    <rect x="18" y="0" width="27" height="132" rx="13" fill="#a9783f"/>
+    <rect x="23" y="16" width="7" height="100" rx="3.5" fill="#c99a5f"/>
+    <path d="M31 130h0c24 0 43 20 43 46v86c0 12-10 20-22 20H10c-12 0-22-8-22-20v-86c0-26 19-46 43-46Z" fill="#ccd7d3" stroke="#7d918a" stroke-width="3"/>
+    <path d="M31 148v112" stroke="#93a49e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3. Hand fork -->
+  <g transform="translate(398 150)">
+    <rect x="24" y="0" width="30" height="118" rx="14" fill="#b9864c"/>
+    <rect x="30" y="16" width="8" height="84" rx="4" fill="#cfa06a"/>
+    <path d="M39 116h0c26 0 47 18 47 42v30H66v72H50v-72H29v72H13v-72h-21v-30c0-24 21-42 47-42Z" fill="#c3cfcb" stroke="#7d918a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M39 140v60" stroke="#93a49e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 4. Weeder -->
+  <g transform="translate(544 150)">
+    <rect x="20" y="0" width="28" height="126" rx="14" fill="#a9783f"/>
+    <rect x="26" y="16" width="7" height="94" rx="3.5" fill="#c99a5f"/>
+    <path d="M34 124c0 34 0 74 0 100 0 16 10 28 24 40 8 6 14 14 14 24H-4c0-10 6-18 14-24 14-12 24-24 24-40v-100Z" fill="#c3cfcb" stroke="#7d918a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M34 152v66" stroke="#93a49e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 5. Pruning snips -->
+  <g transform="translate(684 150)">
+    <path d="M18 260c-24-8-34-32-24-56l26-56c6-14 22-20 36-14l8 4-40 84Z" fill="#b9864c" stroke="#8e6434" stroke-width="3"/>
+    <path d="M58 262c-24-8-34-32-24-56l26-56c6-14 22-20 36-14l8 4-40 84Z" fill="#a9783f" stroke="#8e6434" stroke-width="3"/>
+    <circle cx="32" cy="196" r="9" fill="#6f552f"/>
+    <path d="M52 138 24 34c-2-8 6-14 13-10l66 44Z" fill="#c3cfcb" stroke="#7d918a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 142 96 40c3-8 13-8 16 0l14 58Z" fill="#ccd7d3" stroke="#7d918a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M46 132c18-10 40-10 58-2" fill="none" stroke="#93a49e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
