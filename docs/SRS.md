@@ -4,7 +4,7 @@
 
 Viridian Exchange is a web-based, multi-vendor B2B marketplace for agricultural inputs and supplies. It allows verified vendors to list products and manage inventory and orders, business buyers to discover products and check out across vendors, and platform administrators to govern accounts and review security activity.
 
-This SRS describes the behavior of the current Express + SQLite implementation. It is intended for reviewers, maintainers, and future contributors.
+This SRS records the required Viridian Exchange behavior across both the retained Express + SQLite fallback and the Django + PostgreSQL target. The target API is implemented in Django; the original implementation remains available while PostgreSQL and production-data cutover are independently verified.
 
 ### 1.1 Goals
 
@@ -208,12 +208,14 @@ The SPA mirrors these rules with HTML5 constraints and inline field errors, but 
 
 ## 8. Acceptance criteria summary
 
-- The app starts with `npm start` after `npm install` and `npm run seed`.
+- The original Express fallback starts with `npm start` after `npm install` and `npm run seed`.
+- The Django app starts with `python manage.py runserver` after dependency setup and migrations.
 - All demo roles can sign in and reach only their permitted workspaces.
 - Catalog filtering, cart, multi-vendor checkout, vendor inventory/status updates, and admin governance work end-to-end.
 - Charts render asynchronously from API data.
 - CSRF rejection, RBAC rejection, validation errors, and rate-limit headers are observable.
-- `npm test` passes against a temporary database.
+- The original Node API suite remains available via `npm test`.
+- Django tests cover migrated authentication, API, checkout, seeders, and notification dispatch; PostgreSQL concurrency checks require a PostgreSQL test service.
 - No secrets or database files are committed.
 
 ## 9. Traceability
@@ -234,3 +236,13 @@ The SPA mirrors these rules with HTML5 constraints and inline field errors, but 
 | PBKDF2/bcrypt passwords | PBKDF2-SHA256 in `middleware/auth.js` |
 | Advanced: rate limiting + audit logging | `middleware/rateLimit.js`, `middleware/audit.js`, `audit_logs` table, admin security page |
 | Advanced: real-time notifications | `services/notifications.js`, `routes/notifications.js`, `EventSource` in `static/js/app.js` |
+
+## 10. Django + PostgreSQL implementation notes
+
+- Domain models and migrations are in `apps/accounts`, `apps/vendors`, `apps/products`, `apps/carts`, `apps/orders`, `apps/notifications`, and `apps/audit`. `config/settings.py` selects PostgreSQL from `DATABASE_URL`; absent that variable, it uses a distinct Django development SQLite file and never the Express database.
+- Django routes preserve the `/api` path/method contract and the existing `static/js/api.js` caller. See [API.md](API.md) for endpoint details.
+- Checkout uses a single `transaction.atomic()` block, locks sorted product rows with `select_for_update()`, rechecks stock/MOQ, writes per-vendor orders and stock movements, and publishes notification events with `transaction.on_commit()`.
+- The custom password backend verifies stored Express `pbkdf2$iterations$salt$hex` hashes and upgrades a valid password to Django's configured hash on successful login. Imported custom session rows are archived and are not accepted as Django sessions.
+- Demo commands are repeatable and non-destructive. `import_sqlite_snapshot` is separate, read-only against the source, refuses a non-empty target, and must only run after confirming the authoritative database source.
+- SSE notifications and the rate-limit backend are currently process-local. Keep one worker until a shared event distribution mechanism and shared cache are configured.
+- Local checks applied migrations and ran Django API tests against the separate SQLite development database. PostgreSQL connectivity, PostgreSQL migrations, and database concurrency tests have not been verified in an environment with a PostgreSQL server.
