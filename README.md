@@ -8,6 +8,7 @@ Viridian Exchange is a multi-vendor B2B marketplace for agricultural supplies. T
 - **Developers:** Zaldy Mar C. Ybañez and Divine Angela E. Bacol
 - **Section:** 4/BSCS/A
 - **Subject:** ICT-07 — Web Design and Development
+- **Project Link:** https://viridian-exchange.onrender.com/
 
 ## Technology and Features
 
